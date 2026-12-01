@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useUser } from "../UserContext";
+import { API_BASE } from "../api/base";
 
 const LoginPage = () => {
     const { login } = useUser();
@@ -11,7 +12,7 @@ const LoginPage = () => {
         e.preventDefault();
 
         try {
-            const response = await fetch("https://sweet-tooth-lqt1.onrender.com/login", {
+            const response = await fetch(`${API_BASE}/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData),

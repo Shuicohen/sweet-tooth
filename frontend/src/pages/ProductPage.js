@@ -3,6 +3,7 @@ import axios from "axios";
 import ProductGallery from "../components/ProductGallery";
 import ProductDetails from "../components/ProductDetails";
 import "./ProductPage.css";
+import { API_BASE } from "../api/base";
 
 const ProductPage = ({ addToCart }) => {
   const [products, setProducts] = useState([]);
@@ -11,7 +12,7 @@ const ProductPage = ({ addToCart }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get("https://sweet-tooth-lqt1.onrender.com/products");
+        const response = await axios.get(`${API_BASE}/products`);
         setProducts(response.data);
       } catch (error) {
         console.error("Error fetching products:", error);

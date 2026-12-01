@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useUser } from "../UserContext"; // Import UserContext
 import api from "../api/api";
 import "./DashboardPage.css";
+import { API_BASE } from "../api/base";
 
 const DashboardPage = () => {
     const { user } = useUser(); // Access user and token from context
@@ -268,7 +269,7 @@ const handleAddProduct = async () => {
         const imageUrl = product.images
             ? product.images.startsWith("http")
                 ? product.images
-                : `https://sweet-tooth-lqt1.onrender.com${product.images}`
+                : `${API_BASE}${product.images}`
             : "/default-image.jpg";
         return <img src={imageUrl} alt={product.name} className="product-image" />;
     };

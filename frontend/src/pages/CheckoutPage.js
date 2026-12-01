@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../UserContext"; // Import UserContext
 import "./CheckoutPage.css";
+import { API_BASE } from "../api/base";
 
 const CheckoutPage = ({ cartItems, setCartItems }) => {
     const { user } = useUser(); // Access user from context
@@ -24,7 +25,7 @@ const CheckoutPage = ({ cartItems, setCartItems }) => {
         setLoading(true);
 
         try {
-            const response = await fetch("https://sweet-tooth-lqt1.onrender.com/checkout", {
+            const response = await fetch(`${API_BASE}/checkout`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

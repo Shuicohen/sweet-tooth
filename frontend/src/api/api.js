@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { API_BASE } from './base';
 
 const api = axios.create({
-    baseURL: 'https://sweet-tooth-lqt1.onrender.com', // Make sure this matches your backend's URL and port
+    baseURL: API_BASE || '/',
 });
 
 export const getProducts = () => api.get('/products');

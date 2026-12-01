@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import "./HomePage.css";
+import { API_BASE } from "../api/base";
 
 const HomePage = () => {
   const [products, setProducts] = useState([]);
@@ -10,7 +11,7 @@ const HomePage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get("https://sweet-tooth-lqt1.onrender.com/products");
+        const response = await axios.get(`${API_BASE}/products`);
         setProducts(response.data); // Dynamically fetch products
       } catch (error) {
         console.error("Error fetching products:", error);
