@@ -8,7 +8,7 @@ const Footer = () => {
         <p>
           © {new Date().getFullYear()} Built by{" "}
           <a
-            href="https://portfolio-page-kdqi.onrender.com"
+            href="https://shui-cohen-portfolio.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"
