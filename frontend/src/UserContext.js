@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from "react";
+import { API_BASE } from "./api/base";
 
 const UserContext = createContext();
 
@@ -28,7 +29,7 @@ export const UserProvider = ({ children }) => {
             const token = localStorage.getItem("token");
             if (token) {
                 try {
-                    const response = await fetch("https://sweet-tooth-lqt1.onrender.com/verify-token", {
+                    const response = await fetch(`${API_BASE}/verify-token`, {
                         headers: { Authorization: `Bearer ${token}` },
                     });
 

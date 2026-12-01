@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import './RegisterPage.css';
+import { API_BASE } from "../api/base";
 
 
 const RegisterPage = ({ onRegister }) => {
@@ -13,7 +14,7 @@ const RegisterPage = ({ onRegister }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await fetch("https://sweet-tooth-lqt1.onrender.com/register", {
+            const response = await fetch(`${API_BASE}/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
